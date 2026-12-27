@@ -666,54 +666,8 @@ body.locked{overflow:hidden}
 <div class="lockbox"><p class="locktitle">🔒 Members only</p><p>Members get this answer and the full library — $29.99/year.</p><p><a class="joinbtn" href="#join-note">Join — $29.99/year</a></p></div></article></div></section>
 
 <section class="panel builder" id="document-builder">
-<h2>Guided document builder — your appeal or dispute letter, built step by step</h2>
-<p>This is the member feature: <strong>$5 per document</strong>, included in the launch price list above. Answer the questions, watch your letter build itself below, then download it as a finished PDF.</p>
-<p><strong>How it works, honestly:</strong> the letter is yours. You read it, you sign it, and you send it yourself — through your insurer's portal, or printed and mailed. US Health Quest never files anything for you and never pretends to be you.</p>
-<p><a class="joinbtn alt" href="#join-note">Members build documents for $5 each — join for $29.99/year</a></p>
-<p style="font-weight:700;margin-bottom:2px">Which paper do you need?</p>
-<div class="typepick">
-<button type="button" id="bt-appeal" class="active">Appeal a denied claim</button>
-<button type="button" id="bt-dispute">Dispute a medical bill</button>
-</div>
-<div id="appeal-fields">
-<label for="f-name">Your full name</label>
-<input id="f-name" type="text" autocomplete="name">
-<label for="f-insurer">Your insurance company (insurer)</label>
-<input id="f-insurer" type="text">
-<label for="f-claim">Claim number (from the denial letter)</label>
-<input id="f-claim" type="text">
-<label for="f-dos">Date of service (the date of the care that was denied)</label>
-<input id="f-dos" type="date">
-<label for="f-denial">Date on the denial letter</label>
-<input id="f-denial" type="date">
-<label for="f-denied">What was denied? (Name the service, treatment, or bill the insurer refused to pay.)</label>
-<textarea id="f-denied" rows="3"></textarea>
-<label for="f-why">Why do you believe it should be covered? (Say it in your own words — what happened, what your doctor said, why the care was needed.)</label>
-<textarea id="f-why" rows="4"></textarea>
-</div>
-<div id="dispute-fields" hidden>
-<label for="d-name">Your full name</label>
-<input id="d-name" type="text" autocomplete="name">
-<label for="d-provider">Who sent the bill? (Hospital, clinic, or provider name — the billing office you are writing to.)</label>
-<input id="d-provider" type="text">
-<label for="d-bill">Bill or account number (printed on the bill)</label>
-<input id="d-bill" type="text">
-<label for="d-dos">Date of service (the date of the visit on the bill)</label>
-<input id="d-dos" type="date">
-<label for="d-amount">Amount on the bill (dollars)</label>
-<input id="d-amount" type="text" inputmode="decimal" placeholder="Example: 1,250.00">
-<label for="d-wrong">What is wrong with this bill? (Be specific — charged twice, charged for something you didn't receive, an amount your insurer's statement says you don't owe. List what you found when you compared the itemized bill with your EOB.)</label>
-<textarea id="d-wrong" rows="4"></textarea>
-</div>
-<h3 style="margin-top:22px">Your letter</h3>
-<div class="letter" id="letter-preview"></div>
-<p id="letter-note" class="confirmstep"></p>
-<p>
-<button class="bigbtn" id="pdf-btn" type="button">Download as PDF</button>
-<button class="bigbtn secondary" id="copy-btn" type="button">Copy the letter text</button>
-</p>
-<p class="formmsg" id="form-msg" hidden></p>
-<p class="okmsg" id="ok-msg" hidden></p>
+<h2>Guided document builder</h2>
+<div class="lockbox"><p class="locktitle">🔒 Members only</p><p>Guided documents are built for paying members — $5 per document, with membership at $29.99/year. Join and the builder is yours: an appeal letter for a denied claim or a dispute letter for a wrong bill, built for your exact situation.</p><p><a class="joinbtn" href="#join-note">Join — $29.99/year</a></p></div>
 </section>
 <footer><p><strong>Don't see your question?</strong> If you have a health insurance question that isn't answered here, email us at <a href="mailto:ushealthquest@yahoo.com">ushealthquest@yahoo.com</a> and we'll work on it.</p><strong>Plain-words note:</strong> This preview is general information, not medical, legal, or financial advice. Deadlines and program rules can change — confirm yours with your insurer, your state marketplace, or your state insurance department. In an emergency, call 911. For a mental-health crisis, call or text 988 in the U.S.</footer></main>
 <div class="view" id="view-insurance" role="dialog" aria-label="Insurance problem services">
@@ -813,116 +767,6 @@ var CARRIERS=[
  steps:['On deltadental.com, choose "Find a dentist" \u2014 anyone can search; no login needed.','Choose your network \u2014 Delta Dental PPO (deepest discounts), Delta Dental Premier (the biggest list), or DeltaCare USA (the HMO-style plan) \u2014 plus a specialty if you need one.','Enter your ZIP and hit "Find dentists."'],
  note:'PPO dentists save you the most; Premier is the longer list. Your dental card may say a state Delta (Delta Dental of Utah covers most Utah employer plans) \u2014 the search works the same.'}
 ];
-function fmtDate(v){if(!v)return '';var p=v.split('-');if(p.length!==3)return v;var m=['January','February','March','April','May','June','July','August','September','October','November','December'];return m[parseInt(p[1],10)-1]+' '+parseInt(p[2],10)+', '+p[0]}
-function todayStr(){var d=new Date(),m=['January','February','March','April','May','June','July','August','September','October','November','December'];return m[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
-function blank(v){return v&&v.trim()?v.trim():'____________________'}
-function buildAppealLetter(d){
- var L=[];
- L.push(todayStr());
- L.push('');
- L.push(blank(d.name));
- L.push('');
- L.push('To: '+blank(d.insurer)+' \u2014 Appeals Department');
- L.push('Re: Appeal of a denied claim');
- L.push('Claim number: '+blank(d.claim));
- L.push('Date of service: '+(d.dos?fmtDate(d.dos):'____________________'));
- L.push('');
- L.push('Dear Appeals Department,');
- L.push('');
- L.push('I am writing to appeal your denial of the claim listed above. The denial letter I received is dated '+(d.denial?fmtDate(d.denial):'____________________')+'.');
- L.push('');
- L.push('What was denied: '+blank(d.denied));
- L.push('');
- L.push('Why I believe this should be covered: '+blank(d.why));
- L.push('');
- L.push('I am asking you to reverse this denial and pay this claim. I have kept a copy of this letter and of everything I send with it. My doctor\u2019s office can provide a supporting letter and my medical records for this service if you need them.');
- L.push('');
- L.push('Please send your decision to me in writing.');
- L.push('');
- L.push('Sincerely,');
- L.push('');
- L.push('');
- L.push('____________________');
- L.push(blank(d.name));
- return L.join('\n');
-}
-function buildDisputeLetter(d){
- var L=[];
- L.push(todayStr());
- L.push('');
- L.push(blank(d.name));
- L.push('');
- L.push('To: '+blank(d.provider)+' \u2014 Billing Department');
- L.push('Re: Dispute of a medical bill');
- L.push('Bill / account number: '+blank(d.bill));
- L.push('Date of service: '+(d.dos?fmtDate(d.dos):'____________________'));
- L.push('Amount on the bill: '+(d.amount&&d.amount.trim()?('$'+d.amount.trim()):'____________________'));
- L.push('');
- L.push('Dear Billing Department,');
- L.push('');
- L.push('I am writing to dispute the bill listed above. I compared your itemized bill with my insurer\u2019s explanation of benefits (EOB) and with what actually happened during my visit.');
- L.push('');
- L.push('Here is what I believe is wrong with this bill: '+blank(d.wrong));
- L.push('');
- L.push('Please send me a corrected, itemized bill. While this bill is under dispute, please pause any collection activity on this account.');
- L.push('');
- L.push('Please respond to me in writing.');
- L.push('');
- L.push('Sincerely,');
- L.push('');
- L.push('');
- L.push('____________________');
- L.push(blank(d.name));
- return L.join('\n');
-}
-function wrapLine(line,width){
- if(!line)return [''];
- var words=line.split(/\s+/),out=[],cur='';
- words.forEach(function(w){
-   if(cur===''){cur=w}
-   else if((cur+' '+w).length<=width){cur+=' '+w}
-   else{out.push(cur);cur=w}
- });
- if(cur!=='')out.push(cur);
- return out.length?out:[''];
-}
-function wrapText(text,width){
- var out=[];
- text.split('\n').forEach(function(l){wrapLine(l,width).forEach(function(x){out.push(x)})});
- return out;
-}
-function pdfEscape(s){
- return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'-');
-}
-function makePdf(text){
- var lines=wrapText(text,86);
- var perPage=50,pages=[];
- for(var i=0;i<lines.length;i+=perPage){pages.push(lines.slice(i,i+perPage))}
- if(!pages.length)pages.push(['']);
- var fontObj=3+pages.length*2;
- var kids=pages.map(function(_,i){return (3+i*2)+' 0 R'}).join(' ');
- var parts=[],offsets=[],pos=0;
- function add(s){parts.push(s);pos+=s.length}
- function obj(num,body){offsets[num]=pos;add(num+' 0 obj\n'+body+'\nendobj\n')}
- add('%PDF-1.4\n');
- obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
- obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+pages.length+' >>');
- pages.forEach(function(pg,i){
-   var pageNum=3+i*2,contNum=pageNum+1;
-   obj(pageNum,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 '+fontObj+' 0 R >> >> /Contents '+contNum+' 0 R >>');
-   var c='BT /F1 11 Tf 14 TL 54 744 Td ';
-   pg.forEach(function(ln,idx){c+=(idx===0?'':'T* ')+'('+pdfEscape(ln)+') Tj '});
-   c+='ET';
-   offsets[contNum]=pos;
-   add(contNum+' 0 obj\n<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream\nendobj\n');
- });
- obj(fontObj,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
- var xrefPos=pos,total=fontObj+1,xref='xref\n0 '+total+'\n0000000000 65535 f \n';
- for(var n=1;n<total;n++){var o=String(offsets[n]||0);while(o.length<10)o='0'+o;xref+=o+' 00000 n \n'}
- add(xref);
- add('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
- return parts.join('');
-}
 /*PURE-END*/
 /*DOM-WIRING-START*/
 (function(){
@@ -954,64 +798,6 @@ function makePdf(text){
    h+='<p class="confirmstep">Last step, every time: call the office and confirm you\u2019re in network before you go \u2014 call the doctor\u2019s office and confirm they take your exact plan. Directories lag real life; that one phone call is the difference between an answer that\u2019s right and an answer that just sounds right.</p>';
    box.innerHTML=h;
  });
- /* --- document builder --- */
- var mode='appeal';
- var appealIds=['f-name','f-insurer','f-claim','f-dos','f-denial','f-denied','f-why'];
- var disputeIds=['d-name','d-provider','d-bill','d-dos','d-amount','d-wrong'];
- function val(id){return $(id).value}
- function currentLetter(){
-   if(mode==='appeal')return buildAppealLetter({name:val('f-name'),insurer:val('f-insurer'),claim:val('f-claim'),dos:val('f-dos'),denial:val('f-denial'),denied:val('f-denied'),why:val('f-why')});
-   return buildDisputeLetter({name:val('d-name'),provider:val('d-provider'),bill:val('d-bill'),dos:val('d-dos'),amount:val('d-amount'),wrong:val('d-wrong')});
- }
- function refresh(){
-   $('letter-preview').textContent=currentLetter();
-   $('letter-note').textContent=mode==='appeal'
-     ?'Before you send it: get the denial in writing and check the appeal deadline printed in the denial letter \u2014 that date controls. Keep proof of how and when you sent the appeal. If it is denied again, you can request an external review by an independent reviewer.'
-     :'Before you send it: ask the provider for an itemized bill if you don\u2019t have one, and keep a copy of this letter. Sending it in writing is what tells the billing office the bill is under dispute.';
- }
- function setMode(m){
-   mode=m;
-   $('bt-appeal').classList.toggle('active',m==='appeal');
-   $('bt-dispute').classList.toggle('active',m==='dispute');
-   $('appeal-fields').hidden=m!=='appeal';
-   $('dispute-fields').hidden=m!=='dispute';
-   $('form-msg').hidden=true;$('ok-msg').hidden=true;
-   refresh();
- }
- $('bt-appeal').addEventListener('click',function(){setMode('appeal')});
- $('bt-dispute').addEventListener('click',function(){setMode('dispute')});
- appealIds.concat(disputeIds).forEach(function(id){$(id).addEventListener('input',refresh)});
- function missing(){
-   var need=mode==='appeal'
-     ?[['f-name','your full name'],['f-insurer','your insurance company'],['f-claim','the claim number'],['f-dos','the date of service'],['f-denial','the date on the denial letter'],['f-denied','what was denied'],['f-why','why you believe it should be covered']]
-     :[['d-name','your full name'],['d-provider','who sent the bill'],['d-bill','the bill or account number'],['d-dos','the date of service'],['d-amount','the amount on the bill'],['d-wrong','what is wrong with the bill']];
-   var out=[];
-   need.forEach(function(p){if(!val(p[0]).trim())out.push(p[1])});
-   return out;
- }
- $('pdf-btn').addEventListener('click',function(){
-   var miss=missing(),msg=$('form-msg'),ok=$('ok-msg');
-   ok.hidden=true;
-   if(miss.length){msg.hidden=false;msg.textContent='Almost there \u2014 the letter still needs: '+miss.join(', ')+'. Fill those in and the PDF button will build your finished paper.';return}
-   msg.hidden=true;
-   var pdf=makePdf(currentLetter());
-   var bytes=new Uint8Array(pdf.length);
-   for(var i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i)&0xff;
-   var blob=new Blob([bytes],{type:'application/pdf'});
-   var a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);
-   a.download=mode==='appeal'?'us-health-quest-appeal-letter.pdf':'us-health-quest-bill-dispute-letter.pdf';
-   document.body.appendChild(a);a.click();a.remove();
-   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-   ok.hidden=false;ok.textContent='Your PDF is downloading. Read it over, sign it, and send it yourself \u2014 through your insurer\u2019s portal or printed and mailed. Keep a copy of everything you send.';
- });
- $('copy-btn').addEventListener('click',function(){
-   var t=currentLetter(),ok=$('ok-msg');
-   function done(){ok.hidden=false;ok.textContent='Letter text copied \u2014 you can paste it into a document or an email.'}
-   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){$('letter-preview').focus()})}
-   else{var r=document.createRange();r.selectNodeContents($('letter-preview'));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done()}
- });
- refresh();
 })();
 /*DOM-WIRING-END*/
 /*USHQ-NEW-END*/
@@ -1214,7 +1000,7 @@ function makePdf(text){
  var bsec=$('document-builder');
  var entry=document.createElement('section');
  entry.className='panel';entry.id='builder-entry';
- entry.innerHTML='<h2>Guided document builder \u2014 your appeal or dispute letter, built step by step</h2><p>Answer the questions, watch your letter build itself, then download it as a finished PDF. <strong>$5 per document.</strong></p><p><button type="button" class="bigbtn" id="builder-open">Open the document builder</button></p>';
+ entry.innerHTML='<h2>Guided document builder</h2><p>Guided documents are built for paying members \u2014 <strong>$5 per document</strong>, membership $29.99/year.</p><p><button type="button" class="bigbtn" id="builder-open">Guided document builder \u2014 members only</button></p>';
  bsec.parentNode.insertBefore(entry,bsec);
  $('vbuilder-slot').appendChild(bsec);
  entry.querySelector('#builder-open').addEventListener('click',function(){open('builder')});

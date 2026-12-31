@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fight a health insurance denial in Florida — US Health Quest</title><style>
+:root{--navy:#14315f;--navy-dark:#0a1a38;--red:#b22234;--ink:#1b2432;--bg:#f3f4f8;--muted:#5d6879}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:white;padding:42px 20px} .wrap{max-width:980px;margin:auto;padding:0 18px}
+h1{font-size:clamp(34px,6vw,58px);margin:0 0 10px} .sub{font-size:19px;line-height:1.5;max-width:760px}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.controls{position:sticky;top:0;background:var(--bg);padding:16px 0;z-index:2}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:15px;border:2px solid var(--navy);border-radius:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} button{border:2px solid var(--navy);background:white;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer}
+button.active{background:var(--navy);color:white} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;padding-bottom:30px}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 3px 14px #0001;line-height:1.55} .tag{color:var(--red);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+h3{font-size:22px;line-height:1.25} li{margin:9px 0} footer{padding:28px 0 45px;color:#46554c;line-height:1.5} .count{font-weight:700;margin:12px 0}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;padding:22px 0 6px}.door{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:21px;line-height:1.3;border-radius:18px;padding:26px 18px;box-shadow:0 3px 14px #0001}.door-care{background:var(--navy);color:white}.door-ins{background:var(--red);color:#fff}h2{font-size:30px;margin:30px 0 6px}.care-intro{line-height:1.55;max-width:760px;margin:0 0 14px}.meta{color:var(--muted);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin:2px 0 8px}#find-care .filters{margin-bottom:4px}.meta .metro-link{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 2px;cursor:pointer;text-transform:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:2px}.meta .metro-link:hover{color:var(--navy)}.meta .metro-link.active{background:var(--navy);color:#fff;text-decoration:none}#metro-reset{margin:0 0 12px}
+.headline{font-size:clamp(22px,3.4vw,30px);font-weight:800;line-height:1.3;max-width:820px;margin:6px 0 12px;color:#fff}
+.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 14px #0001;line-height:1.55;margin:22px 0}
+.panel h2{margin-top:0}
+.price{font-size:34px;font-weight:800;color:var(--navy)}
+.joinbtn{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:18px;border-radius:999px;padding:13px 26px;text-decoration:none;border:2px solid var(--navy);cursor:pointer}
+.joinbtn.alt{background:var(--red);color:#fff;border-color:var(--navy)}
+.joinnote{background:#fbeeee;border:2px solid var(--red);border-radius:14px;padding:14px 16px;margin-top:14px}
+.lookup label,.builder label{display:block;font-weight:700;margin:12px 0 5px}
+.lookup select,.lookup input,.builder input,.builder textarea{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:2px solid var(--navy);border-radius:12px;font-family:inherit;background:#fff}
+.bigbtn{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;font-weight:800;font-size:17px;border-radius:999px;padding:12px 24px;border:2px solid var(--navy);cursor:pointer}
+.bigbtn.secondary{background:#fff;color:var(--navy)}
+.warn{background:#fdecec;border:2px solid var(--red);border-radius:14px;padding:14px 16px;margin:14px 0}
+.warn strong{color:var(--red)}
+.result{margin-top:18px;border-top:2px solid #e3e7ee;padding-top:14px}
+.result ol{padding-left:22px}
+.dirbtn{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:17px;border-radius:999px;padding:12px 24px;text-decoration:none;border:2px solid var(--navy)}
+.confirmstep{background:#e9edf6;border-radius:12px;padding:12px 14px;font-weight:700}
+.typepick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.typepick button.active{background:var(--navy);color:#fff}
+.letter{background:#fffdf4;border:1px solid #d8d2b8;border-radius:8px;padding:22px;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;min-height:200px}
+.formmsg{font-weight:700;color:var(--red);margin-top:10px}
+.okmsg{font-weight:700;color:var(--navy);margin-top:10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* --- drill-down views (mobile navigation) --- */
+body.drill #insurance,body.drill #find-care{display:none}
+body.drill .controls .filters,body.drill .controls .count{display:none}
+body.locked{overflow:hidden}
+.view{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;overflow-y:auto;overscroll-behavior:contain}
+.view.open{display:block;animation:vin .18s ease-out}
+@keyframes vin{from{transform:translateX(26px);opacity:.35}to{transform:none;opacity:1}}
+.viewbar{position:sticky;top:0;z-index:6;background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px #0003}
+.vbtn{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.vbtn:active{background:var(--red)}
+.vtitle{flex:1;font-weight:800;font-size:18px;line-height:1.25;min-width:0}
+.viewbody{max-width:980px;margin:0 auto;padding:18px}
+.secttl{font-size:25px;margin:24px 0 8px}
+.secttl:first-child{margin-top:2px}
+.row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:2px solid #e3e7ee;border-radius:16px;padding:16px 18px;margin:0 0 12px;box-shadow:0 3px 14px #0001;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.row:active{border-color:var(--navy)}
+.row .rt{flex:1;min-width:0}
+.row h3{margin:2px 0;font-size:20px}
+.row .rmeta{display:block;color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.row .chev{flex:0 0 auto;font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.vlabel{display:block;font-weight:700;margin:14px 0 5px}
+.vselect{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:2px solid var(--navy);border-radius:12px;font-family:inherit;background:#fff}
+.metro-static{text-decoration:underline;text-underline-offset:2px}
+.viewbody .panel{margin:0 0 22px}
+
+.lockbox{border:2px dashed var(--navy);border-radius:14px;padding:14px 16px;margin-top:12px;background:#f6f8fb}
+.lockbox p{margin:0 0 10px}
+.lockbox .locktitle{font-weight:800;font-size:17px;margin:0 0 6px}
+.lockbox .joinbtn{font-size:15px;padding:9px 20px}
+</style></head><body><header><div class="wrap"><span class="badge">ushealthquest.com</span>
+<h1>Fight a health insurance denial in Florida</h1><p class="headline">Your claim was denied in Florida. A denial is not the end — it starts your right to fight back.</p><p class="sub">Paperwork help from US Health Quest. Read how fighting a denial works in Florida — free, in plain words. If you'd rather not write it yourself, we'll fill out your appeal paper for you for $10.</p></div></header>
+<main class="wrap"><section class="panel"><h2>How fighting a denial works in Florida</h2><p>Start with the denial letter. It states the reason for the denial and the deadline to appeal. Find that deadline and do not miss it, and keep copies of everything you send.</p><ol><li><strong>Read the denial letter</strong> for the reason and the deadline.</li><li><strong>File an internal appeal with the insurer</strong> — the formal written request that asks the insurer to review the denial and reverse it. Include anything that supports you, such as doctor's notes, referrals, or test results.</li><li><strong>Request external review</strong> if the internal appeal fails — an independent reviewer outside the insurer reviews the decision. External review is available in every state for most health plans, and the insurer must accept the independent reviewer's decision.</li><li><strong>Complain to the state regulator</strong> if the insurer is not following the rules or not treating you fairly — see the Florida regulator below.</li></ol><p>Many denials come from fixable problems — a wrong code, missing information, or no pre-approval on file — and an appeal is how you put the fix in front of a reviewer.</p></section><section class="panel"><h2>Florida insurance regulator</h2><p>The state regulator for insurance in Florida is the <strong>Florida Office of Insurance Regulation</strong>.</p><p>Official website: <a href="https://floir.com/">https://floir.com/</a></p><p>Filing a complaint there is free.</p></section><section class="panel"><h2>We'll fill it out for you — $10</h2><p class="price">$10</p><p>Don't want to write it yourself? Order with the button below. After payment you'll land on an order-received page. Then email your situation and the documents you have to <a href="mailto:ushealthquest@yahoo.com"><strong>ushealthquest@yahoo.com</strong></a>, and your filled-out paper gets built from that and sent back to you by email.</p><p><strong>Nothing is generated automatically.</strong> A real document gets built for your exact situation from what you send — the more you include, the better the paper.</p><p><a class="joinbtn alt" href="https://buy.stripe.com/cNi5kDgwZ3vl8F37dC9fW0i">Fill out my paper — $10</a></p></section><section class="panel"><h2>Members get help with every paper</h2><p>US Health Quest members get help with every paper — appeal letters, disputes, claim forms, all of them — plus the full answer library, all year, for one flat price.</p><p class="price">$29.99/year</p><p><a class="joinbtn" href="https://buy.stripe.com/5kQ28r5Sl9TJ7AZ41q9fW0h">Join — $29.99/year</a></p></section><p><a href="../">← All states</a> · <a href="../../papers/">All paperwork help</a></p>
+<footer><p><strong>Don't see your question?</strong> If you have a health insurance question that isn't answered here, email us at <a href="mailto:ushealthquest@yahoo.com">ushealthquest@yahoo.com</a> and we'll work on it.</p><p><strong>Plain-words note:</strong> This site is general information, not medical, legal, or financial advice. Deadlines and program rules can change — confirm yours with your insurer, your state marketplace, or your state insurance department. In an emergency, call 911. For a mental-health crisis, call or text 988 in the U.S.</p></footer></main>
+</body></html>
